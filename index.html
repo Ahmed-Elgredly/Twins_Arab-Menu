@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#0d0a07"/>
+<title>Twins Arab — القائمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+
+<style>
+
+/* ================================================================
+   ██╗      ██████╗  █████╗ ██████╗ ███████╗██████╗
+   ██║     ██╔═══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗
+   ██║     ██║   ██║███████║██║  ██║█████╗  ██████╔╝
+   ██║     ██║   ██║██╔══██║██║  ██║██╔══╝  ██╔══██╗
+   ███████╗╚██████╔╝██║  ██║██████╔╝███████╗██║  ██║
+   ╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚══════╝╚═╝  ╚═╝
+   ================================================================
+   SECTION START: PREMIUM LOADER
+   All loader styles are contained between these two comment blocks.
+   Safe to extract into a separate file later.
+   ================================================================ */
+
+/* ── LOADER OVERLAY ───────────────────────────────────────────────
+   Sits on top of everything at z-index 9999.
+   GPU-friendly: only opacity + transform are animated.
+   ─────────────────────────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  /* ✏️ LOADER BG: Change background color here */
+  background: #0d0a07;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  /* Fade-out transition — GPU composited (opacity only) */
+  /* ✏️ FADE SPEED: Change duration here (e.g. 0.6s = faster, 1.2s = slower) */
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+
+  /* Start fully visible */
+  opacity: 1;
+  visibility: visible;
+
+  /* Prevents any touch interaction passing through to page below */
+  touch-action: none;
+}
+
+/* Hidden state — added by JS on window.onload */
+#loader.loader--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── LOADER INNER WRAPPER ─────────────────────────────────────── */
+.loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  /* Subtle entrance: slides up slightly as it appears */
+  animation: loaderEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes loaderEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── LOADER ICON (coffee cup with rising steam) ───────────────── */
+.loader__icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+/* The cup itself */
+.loader__cup {
+  font-size: 2.6rem;
+  line-height: 1;
+  /* ✏️ ICON COLOR: controlled by filter below */
+  filter: drop-shadow(0 0 14px rgba(200, 150, 60, 0.5));
+  animation: cupFloat 3s ease-in-out infinite;
+}
+
+@keyframes cupFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* Steam lines above the cup */
+.loader__steam {
+  display: flex;
+  gap: 8px;
+  height: 22px;
+  align-items: flex-end;
+}
+
+.loader__steam-line {
+  width: 2px;
+  border-radius: 2px;
+  /* ✏️ STEAM COLOR: Change here */
+  background: linear-gradient(to top, rgba(200,150,60,0.7), transparent);
+  transform-origin: bottom center;
+  animation: steamRise 2s ease-in-out infinite;
+}
+
+.loader__steam-line:nth-child(1) {
+  height: 14px;
+  animation-delay: 0s;
+}
+.loader__steam-line:nth-child(2) {
+  height: 20px;
+  animation-delay: 0.35s;
+}
+.loader__steam-line:nth-child(3) {
+  height: 12px;
+  animation-delay: 0.7s;
+}
+
+@keyframes steamRise {
+  0%   { transform: scaleY(0.3) translateY(4px); opacity: 0; }
+  40%  { opacity: 1; }
+  100% { transform: scaleY(1.1) translateY(-6px); opacity: 0; }
+}
+
+/* ── LOADER GOLD DIVIDER ──────────────────────────────────────── */
+.loader__divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 200px;
+}
+
+.loader__divider-line {
+  flex: 1;
+  height: 1px;
+  /* ✏️ DIVIDER COLOR: Change here */
+  background: linear-gradient(to right, transparent, rgba(200,150,60,0.5));
+}
+.loader__divider-line:last-child {
+  background: linear-gradient(to left, transparent, rgba(200,150,60,0.5));
+}
+
+.loader__divider-diamond {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  /* ✏️ DIAMOND COLOR: Change here */
+  background: rgba(200,150,60,0.8);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── LOADER TEXT ──────────────────────────────────────────────── */
+.loader__name {
+  font-family: 'Cairo', sans-serif;
+  /* ✏️ CAFÉ NAME SIZE: Change here */
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  font-weight: 900;
+  /* ✏️ CAFÉ NAME COLOR: Change here */
+  color: #f2ead8;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: center;
+}
+
+.loader__subtitle {
+  font-family: 'Cairo', sans-serif;
+  /* ✏️ LOADING TEXT: Change the content in the HTML below (search "Preparing Your Menu") */
+  /* ✏️ SUBTITLE SIZE: Change here */
+  font-size: 0.72rem;
+  font-weight: 300;
+  /* ✏️ SUBTITLE COLOR: Change here */
+  color: rgba(168, 152, 128, 0.7);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ── LOADER PROGRESS BAR ──────────────────────────────────────── */
+.loader__bar-wrap {
+  width: 160px;
+  height: 2px;
+  background: rgba(200,150,60,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.loader__bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  /* ✏️ PROGRESS BAR COLOR: Change here */
+  background: linear-gradient(to right, rgba(200,150,60,0.4), rgba(200,150,60,1));
+  /* Indeterminate shimmer animation */
+  animation: barShimmer 1.8s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@keyframes barShimmer {
+  0%   { transform: translateX(-100%) scaleX(0.4); }
+  50%  { transform: translateX(0%)    scaleX(0.8); }
+  100% { transform: translateX(100%)  scaleX(0.4); }
+}
+
+/* ── LOADER CORNER ORNAMENTS ──────────────────────────────────── */
+.loader__corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  /* ✏️ CORNER COLOR: Change border-color here */
+  border-color: rgba(200,150,60,0.25);
+  border-style: solid;
+}
+.loader__corner--tl { top: 24px;    left: 24px;  border-width: 1.5px 0 0 1.5px; }
+.loader__corner--tr { top: 24px;    right: 24px; border-width: 1.5px 1.5px 0 0; }
+.loader__corner--bl { bottom: 24px; left: 24px;  border-width: 0 0 1.5px 1.5px; }
+.loader__corner--br { bottom: 24px; right: 24px; border-width: 0 1.5px 1.5px 0; }
+
+/* ── RESPONSIVE: ensure loader looks clean on all mobile sizes ── */
+@media (max-width: 380px) {
+  .loader__name     { font-size: 1.5rem; }
+  .loader__subtitle { font-size: 0.65rem; letter-spacing: 0.16em; }
+  .loader__divider  { width: 160px; }
+  .loader__bar-wrap { width: 130px; }
+}
+
+/* ================================================================
+   SECTION END: PREMIUM LOADER
+   Everything below this line is the existing flip-book menu.
+   ================================================================ */
+
+
+/* ================================================================
+   TWINS ARAB — 3D FLIP-BOOK MENU (existing styles — untouched)
+   ================================================================ */
+
+:root {
+  --bg:           #0d0a07;
+  --surface:      #141008;
+  --surface-alt:  #1a1510;
+  --cover-dark:   #0a0704;
+  --gold:         #c8963c;
+  --gold-light:   #e8b96a;
+  --gold-dim:     rgba(200,150,60,0.15);
+  --gold-glow:    rgba(200,150,60,0.08);
+  --text-primary:   #f2ead8;
+  --text-secondary: #a89880;
+  --text-price:     #c8963c;
+  --badge-bg:     rgba(200,150,60,0.12);
+  --badge-border: rgba(200,150,60,0.30);
+  --font-arabic:  'Cairo', 'Arial', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --flip-dur:     680ms;
+  --flip-ease:    cubic-bezier(0.645, 0.045, 0.355, 1.0);
+  --sp-xs: 0.35rem;
+  --sp-sm: 0.7rem;
+  --sp-md: 1.2rem;
+  --sp-lg: 1.8rem;
+  --sp-xl: 2.8rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  font-family: var(--font-arabic);
+  color: var(--text-primary);
+  overflow: hidden;
+  padding-bottom: 68px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  width: 100%;
+  padding: 16px 8px 0;
+}
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  background: radial-gradient(ellipse 55% 45% at 50% 52%, rgba(200,150,60,0.06) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.book {
+  position: relative;
+  --bw: min(390px, calc(100vw - 16px));
+  --bh: min(620px, calc(100dvh - 108px));
+  width: var(--bw);
+  height: var(--bh);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.75)) drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+  z-index: 1;
+}
+
+.book__spine {
+  position: absolute;
+  left: 0; top: 0;
+  width: 18px; height: 100%;
+  background: linear-gradient(to right, #060401, #120e09 50%, #1a1510);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset -2px 0 6px rgba(0,0,0,0.7), inset 1px 0 2px rgba(200,150,60,0.05);
+  border-radius: 2px 0 0 2px;
+}
+.book__spine-text {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  font-family: var(--font-arabic);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(200,150,60,0.45);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  z-index: 1;
+}
+.page.flipping {
+  transition: transform var(--flip-dur) var(--flip-ease);
+  will-change: transform;
+  z-index: 100;
+}
+.page.flipped {
+  transform: rotateY(-180deg);
+  z-index: 1;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--surface);
+}
+.face--front {
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset 2px 0 10px rgba(0,0,0,0.5);
+}
+.face--back {
+  transform: rotateY(180deg);
+  background: var(--surface-alt);
+  border-radius: 0 6px 6px 0;
+  box-shadow: inset -2px 0 10px rgba(0,0,0,0.4);
+}
+.face--front::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 22px; height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.28), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page--cover .face--front {
+  background: linear-gradient(160deg, #1c1408 0%, #0e0a05 45%, #060401 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 6px 6px 0;
+}
+.cover-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0, transparent 2px, rgba(255,255,255,0.015) 2px, rgba(255,255,255,0.015) 4px),
+    repeating-linear-gradient(-45deg, transparent 0, transparent 2px, rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+.cover-frame {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(200,150,60,0.18);
+  pointer-events: none;
+  z-index: 1;
+}
+.cover-frame::before, .cover-frame::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.cover-frame::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.cover-frame::after  { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+.cover-eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: rgba(200,150,60,0.6);
+  letter-spacing: 0.12em;
+}
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+  margin: 2px 0;
+}
+.cover-divider::before, .cover-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.cover-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+.cover-divider-dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cover-title {
+  font-family: var(--font-arabic);
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.cover-subtitle {
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.cover-icon {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 8px rgba(200,150,60,0.4));
+}
+.cover-btn {
+  margin-top: var(--sp-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid rgba(200,150,60,0.4);
+  border-radius: 2px;
+  color: var(--gold-light);
+  font-family: var(--font-arabic);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.cover-btn:hover, .cover-btn:active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+.cover-btn-arrow { transition: transform 0.2s; display: inline-block; }
+.cover-btn:hover .cover-btn-arrow,
+.cover-btn:active .cover-btn-arrow { transform: translateX(-4px); }
+
+.interior {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--sp-lg) var(--sp-md) var(--sp-xl) var(--sp-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) transparent;
+}
+.interior::-webkit-scrollbar { width: 3px; }
+.interior::-webkit-scrollbar-thumb { background: rgba(200,150,60,0.25); border-radius: 2px; }
+
+.page-num {
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.65rem;
+  color: rgba(200,150,60,0.35);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cat-header { margin-bottom: var(--sp-md); padding-bottom: var(--sp-sm); }
+.cat-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+  direction: ltr;
+  text-align: right;
+}
+.cat-title {
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: var(--sp-sm);
+}
+.cat-rule {
+  height: 1px;
+  background: linear-gradient(to left, var(--gold) 0%, rgba(200,150,60,0.2) 60%, transparent 100%);
+}
+.sub-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin: var(--sp-md) 0 var(--sp-xs);
+  padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(200,150,60,0.2);
+  text-transform: uppercase;
+}
+.dish-list { list-style: none; display: flex; flex-direction: column; }
+.dish {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  gap: var(--sp-sm);
+}
+.dish:last-child { border-bottom: none; }
+.dish-name {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.4;
+  flex: 1;
+}
+.dish-price {
+  font-family: var(--font-arabic);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.welcome-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-md);
+  padding: var(--sp-lg);
+  text-align: center;
+}
+.logo-placeholder {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200,150,60,0.35);
+  background: rgba(200,150,60,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 2rem;
+  box-shadow: 0 0 20px rgba(200,150,60,0.12);
+}
+.welcome-name { font-size: 1.5rem; font-weight: 900; color: var(--text-primary); }
+.welcome-sub { font-size: 0.72rem; font-weight: 300; color: var(--text-secondary); letter-spacing: 0.1em; }
+.welcome-divider { width: 40px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.welcome-body { font-size: 0.76rem; font-weight: 300; line-height: 1.9; color: var(--text-secondary); max-width: 260px; }
+.qr-block { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+.qr-placeholder {
+  width: 72px; height: 72px;
+  border: 1px solid rgba(200,150,60,0.25);
+  border-radius: 4px;
+  background: rgba(200,150,60,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.qr-placeholder svg { width: 100%; height: 100%; }
+.qr-label { font-size: 0.6rem; font-weight: 300; letter-spacing: 0.16em; color: rgba(200,150,60,0.5); text-transform: uppercase; }
+
+.back-cover-face {
+  background: linear-gradient(160deg, #1c1408 0%, #0e0a05 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--sp-sm);
+  padding: var(--sp-xl);
+}
+.back-cover__inner { display: flex; flex-direction: column; align-items: center; gap: var(--sp-sm); }
+.back-rule { width: 44px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.back-tagline { font-family: var(--font-display); font-style: italic; font-size: 0.8rem; color: var(--text-secondary); }
+.back-name { font-size: 1.8rem; font-weight: 900; color: var(--text-primary); line-height: 1.2; }
+.back-address { font-size: 0.72rem; font-weight: 300; line-height: 2.0; color: var(--text-secondary); font-style: normal; }
+.back-social { font-size: 0.65rem; letter-spacing: 0.14em; color: var(--gold); margin-top: 4px; }
+
+.nav-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(10,8,5,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(200,150,60,0.1);
+  z-index: 500;
+  padding: 0 12px;
+}
+.nav-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,150,60,0.22);
+  background: transparent;
+  color: rgba(200,150,60,0.7);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+.nav-btn:hover:not(:disabled), .nav-btn:active:not(:disabled) {
+  background: var(--gold-dim); border-color: var(--gold); color: var(--gold-light);
+}
+.nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+.nav-dots { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: center; overflow: hidden; }
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(200,150,60,0.2);
+  border: none; cursor: pointer; padding: 0;
+  transition: background 0.2s, transform 0.2s;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.nav-dot.active { background: var(--gold); transform: scale(1.45); }
+.nav-dot:hover:not(.active) { background: rgba(200,150,60,0.5); }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .page.flipping { transition: none !important; }
+  #loader, .loader__inner, .loader__cup, .loader__steam-line, .loader__bar-fill { animation: none !important; }
+}
+@media (min-width: 540px) {
+  .book { --bw: min(480px, calc(100vw - 32px)); --bh: min(640px, calc(100dvh - 100px)); }
+  .dish-name { font-size: 0.9rem; }
+  .dish-price { font-size: 0.86rem; }
+  .cat-title { font-size: 1.9rem; }
+}
+@media (min-width: 860px) {
+  .book { --bw: 480px; --bh: 650px; }
+}
+@media (max-height: 650px) {
+  body { padding-bottom: 56px; }
+  .interior { padding: var(--sp-md) var(--sp-md) var(--sp-xl); }
+  .dish { padding: 5px 0; }
+  .dish-name { font-size: 0.78rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================================================================
+     ██████╗ ██████╗ ███████╗███╗   ███╗██╗██╗   ██╗███╗   ███╗
+     ██╔══██╗██╔══██╗██╔════╝████╗ ████║██║██║   ██║████╗ ████║
+     ██████╔╝██████╔╝█████╗  ██╔████╔██║██║██║   ██║██╔████╔██║
+     ██╔═══╝ ██╔══██╗██╔══╝  ██║╚██╔╝██║██║██║   ██║██║╚██╔╝██║
+     ██║     ██║  ██║███████╗██║ ╚═╝ ██║██║╚██████╔╝██║ ╚═╝ ██║
+     ╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚═╝ ╚═════╝ ╚═╝     ╚═╝
+
+     SECTION START: PREMIUM LOADER MARKUP
+     Remove or comment-out this entire block to disable the loader.
+     ================================================================ -->
+
+<div id="loader" role="status" aria-label="Loading menu" aria-live="polite">
+
+  <!-- Decorative corner ornaments -->
+  <div class="loader__corner loader__corner--tl" aria-hidden="true"></div>
+  <div class="loader__corner loader__corner--tr" aria-hidden="true"></div>
+  <div class="loader__corner loader__corner--bl" aria-hidden="true"></div>
+  <div class="loader__corner loader__corner--br" aria-hidden="true"></div>
+
+  <!-- Central content block -->
+  <div class="loader__inner">
+
+    <!-- Animated coffee cup icon -->
+    <div class="loader__icon" aria-hidden="true">
+      <div class="loader__steam">
+        <div class="loader__steam-line"></div>
+        <div class="loader__steam-line"></div>
+        <div class="loader__steam-line"></div>
+      </div>
+      <div class="loader__cup">☕</div>
+    </div>
+
+    <!-- Gold rule divider -->
+    <div class="loader__divider" aria-hidden="true">
+      <div class="loader__divider-line"></div>
+      <div class="loader__divider-diamond"></div>
+      <div class="loader__divider-line"></div>
+    </div>
+
+    <!-- ✏️ LOADER TEXT: Change café name and subtitle here -->
+    <div class="loader__name">Twins Arab</div>
+    <div class="loader__subtitle">Preparing Your Menu...</div>
+
+    <!-- Shimmer progress bar -->
+    <div class="loader__bar-wrap" aria-hidden="true">
+      <div class="loader__bar-fill"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================
+     SECTION END: PREMIUM LOADER MARKUP
+     ================================================================ -->
+
+
+<!-- ================================================================
+     FLIP-BOOK MENU (existing markup — untouched)
+     ================================================================ -->
+
+<div class="scene" id="scene">
+  <div class="book" id="book">
+
+    <div class="book__spine">
+      <span class="book__spine-text">Twins Arab</span>
+    </div>
+
+    <!-- PAGE 0: COVER -->
+    <article class="page page--cover" data-page="0">
+      <div class="face face--front">
+        <div class="cover-texture"></div>
+        <div class="cover-frame"></div>
+        <div class="cover-inner">
+          <div class="cover-icon">☕</div>
+          <div class="cover-eyebrow">Digital Menu</div>
+          <h1 class="cover-title">Twins Arab</h1>
+          <div class="cover-divider"><div class="cover-divider-dot"></div></div>
+          <p class="cover-subtitle">Premium Café Experience</p>
+          <button class="cover-btn" id="coverBtn">
+            تصفح القائمة
+            <span class="cover-btn-arrow">←</span>
+          </button>
+        </div>
+      </div>
+      <div class="face face--back">
+        <div class="welcome-page">
+          <div class="logo-placeholder">☕</div>
+          <div class="welcome-name">Twins Arab</div>
+          <div class="welcome-sub">Premium Café Experience</div>
+          <div class="welcome-divider"></div>
+          <p class="welcome-body">أهلاً وسهلاً في توينز عرب<br>حيث تلتقي جودة القهوة بأجواء مميزة.<br>استمتع بتجربة لا تُنسى.</p>
+          <div class="qr-block">
+            <div class="qr-placeholder" aria-label="QR Code">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2"  y="2"  width="24" height="24" rx="2" stroke="#c8963c" stroke-width="1.5"/>
+                <rect x="8"  y="8"  width="12" height="12" rx="1" fill="#c8963c"/>
+                <rect x="38" y="2"  width="24" height="24" rx="2" stroke="#c8963c" stroke-width="1.5"/>
+                <rect x="44" y="8"  width="12" height="12" rx="1" fill="#c8963c"/>
+                <rect x="2"  y="38" width="24" height="24" rx="2" stroke="#c8963c" stroke-width="1.5"/>
+                <rect x="8"  y="44" width="12" height="12" rx="1" fill="#c8963c"/>
+                <rect x="38" y="38" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="46" y="38" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="56" y="38" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="38" y="46" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="56" y="46" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="38" y="56" width="6" height="6" rx="1" fill="#c8963c"/>
+                <rect x="46" y="56" width="16" height="6" rx="1" fill="#c8963c"/>
+              </svg>
+            </div>
+            <p class="qr-label">Scan to visit us</p>
+          </div>
+        </div>
+        <div class="page-num">٠١</div>
+      </div>
+    </article>
+
+    <!-- PAGE 1: COLD DRINKS + JUICES -->
+    <article class="page" data-page="1">
+      <div class="face face--front">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Cold Beverages</p>
+            <h2 class="cat-title">مشروبات باردة</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">كوكتيل نودين</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">نصف ضربة</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">سلطة فواكه</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">موخيتو</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">سفن نعناع ليمون</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">موخيتو ريد بول</span><span class="dish-price">110 LE</span></li>
+            <li class="dish"><span class="dish-name">ريد بول + ليمون + سكرين</span><span class="dish-price">120 LE</span></li>
+            <li class="dish"><span class="dish-name">صن شاين</span><span class="dish-price">100 LE</span></li>
+            <li class="dish"><span class="dish-name">سفن + رمان</span><span class="dish-price">100 LE</span></li>
+            <li class="dish"><span class="dish-name">فروت سلاد</span><span class="dish-price">100 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس كريم</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">تروبيكال (مانجو + اناناس + جوز هند)</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">فلوريدا (مانجو + فواكه + جوافة)</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">بيتش هيفن (خوخ + ليمون + باشن فروت)</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">كلاسيك هاوايات (جوز هند + اناناس)</span><span class="dish-price">90 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٢</div>
+      </div>
+      <div class="face face--back">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Fresh Juices</p>
+            <h2 class="cat-title">عصائر فردية</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">مانجو</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">جوافة</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">فراولة</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">موز حليب</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">بلح حليب</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">كيوي</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">أفوكاتو مكسرات</span><span class="dish-price">120 LE</span></li>
+            <li class="dish"><span class="dish-name">أفوكاتو عسل</span><span class="dish-price">110 LE</span></li>
+            <li class="dish"><span class="dish-name">برتقال</span><span class="dish-price">70 LE</span></li>
+            <li class="dish"><span class="dish-name">كانتلوب</span><span class="dish-price">70 LE</span></li>
+            <li class="dish"><span class="dish-name">ليمون</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">ليمون نعناع</span><span class="dish-price">70 LE</span></li>
+            <li class="dish"><span class="dish-name">عنب</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">زيادي</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">زيادي بالعسل</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">زيادي بالفواكه</span><span class="dish-price">90 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٣</div>
+      </div>
+    </article>
+
+    <!-- PAGE 2: SMOOTHIES + HOT DRINKS pt.1 -->
+    <article class="page" data-page="2">
+      <div class="face face--front">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Blended</p>
+            <h2 class="cat-title">سموذي</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">مانجو سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">فراولة سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">كيوي سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">جوافة سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">ليمون نعناع سموذي</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">بلوبيري سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">خوخ سموذي</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">ليمون سموذي</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">اناناس سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">بطيخ سموذي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">توت سموذي</span><span class="dish-price">90 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٤</div>
+      </div>
+      <div class="face face--back">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Hot Beverages</p>
+            <h2 class="cat-title">مشروبات ساخنة</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <p class="sub-label">شاي</p>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">شاي أحمر</span><span class="dish-price">30 LE</span></li>
+            <li class="dish"><span class="dish-name">شاي أخضر</span><span class="dish-price">35 LE</span></li>
+            <li class="dish"><span class="dish-name">شاي حليب</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">براد شاي</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">براد شاي زردة</span><span class="dish-price">120 LE</span></li>
+            <li class="dish"><span class="dish-name">براد شاي مغربي</span><span class="dish-price">120 LE</span></li>
+          </ul>
+          <p class="sub-label">قهوة</p>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">قهوة تركي سنجل</span><span class="dish-price">40 LE</span></li>
+            <li class="dish"><span class="dish-name">قهوة تركي دبل</span><span class="dish-price">60 LE</span></li>
+            <li class="dish"><span class="dish-name">سنجل اسبريسو</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">دبل اسبريسو</span><span class="dish-price">65 LE</span></li>
+            <li class="dish"><span class="dish-name">قهوة فرنساوي سنجل</span><span class="dish-price">60 LE</span></li>
+            <li class="dish"><span class="dish-name">قهوة فرنساوي دبل</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">قهوة نكهات</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">كوفي ميكس</span><span class="dish-price">50 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٥</div>
+      </div>
+    </article>
+
+    <!-- PAGE 3: HOT DRINKS pt.2 + ICE COFFEE -->
+    <article class="page" data-page="3">
+      <div class="face face--front">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Hot Beverages cont.</p>
+            <h2 class="cat-title">مشروبات ساخنة</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">سحلب</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">سحلب مكسرات</span><span class="dish-price">95 LE</span></li>
+            <li class="dish"><span class="dish-name">سحلب فواكه</span><span class="dish-price">95 LE</span></li>
+            <li class="dish"><span class="dish-name">كوكتيل أعشاب</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">كوكتيل أعشاب برتقال</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">حمص الشام</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">شاي باللبن فتلة</span><span class="dish-price">70 LE</span></li>
+            <li class="dish"><span class="dish-name">شاي باللبن بودرة</span><span class="dish-price">65 LE</span></li>
+            <li class="dish"><span class="dish-name">جنزبيل باللبن</span><span class="dish-price">70 LE</span></li>
+            <li class="dish"><span class="dish-name">اندومي</span><span class="dish-price">40 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٦</div>
+      </div>
+      <div class="face face--back">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Iced Coffee</p>
+            <h2 class="cat-title">آيس كوفي</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">آيس موكا</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس تي</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس شوكولاتة</span><span class="dish-price">85 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس بلاك كوفي</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس لاتيه</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس كابتشينو</span><span class="dish-price">80 LE</span></li>
+            <li class="dish"><span class="dish-name">آيس كراميل ميكاتو</span><span class="dish-price">80 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٧</div>
+      </div>
+    </article>
+
+    <!-- PAGE 4: MILKSHAKE + ADD-ONS -->
+    <article class="page" data-page="4">
+      <div class="face face--front">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Milkshake</p>
+            <h2 class="cat-title">ميلك شيك</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">موز ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">توينكز ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">هوز ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">لوتس ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">نوتيلا مادمين</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">براونيز مادنس</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">لوتس مادنس</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">كيت كات</span><span class="dish-price">100 LE</span></li>
+            <li class="dish"><span class="dish-name">شوكليت ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">فانيليا ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">كراميل ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">مانجو ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">فراولة ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">أوريو ميلك شيك</span><span class="dish-price">90 LE</span></li>
+            <li class="dish"><span class="dish-name">بلوبيري ميلك شيك</span><span class="dish-price">90 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٨</div>
+      </div>
+      <div class="face face--back">
+        <div class="interior">
+          <div class="cat-header">
+            <p class="cat-eyebrow">Extras</p>
+            <h2 class="cat-title">إضافات</h2>
+            <div class="cat-rule"></div>
+          </div>
+          <ul class="dish-list">
+            <li class="dish"><span class="dish-name">آيس كريم</span><span class="dish-price">20 LE</span></li>
+            <li class="dish"><span class="dish-name">توينج</span><span class="dish-price">20 LE</span></li>
+            <li class="dish"><span class="dish-name">عسل</span><span class="dish-price">20 LE</span></li>
+            <li class="dish"><span class="dish-name">شوكليت</span><span class="dish-price">20 LE</span></li>
+            <li class="dish"><span class="dish-name">لبن</span><span class="dish-price">15 LE</span></li>
+            <li class="dish"><span class="dish-name">مكسرات</span><span class="dish-price">30 LE</span></li>
+            <li class="dish"><span class="dish-name">بستشو</span><span class="dish-price">40 LE</span></li>
+            <li class="dish"><span class="dish-name">بسكويت</span><span class="dish-price">30 LE</span></li>
+            <li class="dish"><span class="dish-name">نوتيلا</span><span class="dish-price">35 LE</span></li>
+            <li class="dish"><span class="dish-name">لوتس</span><span class="dish-price">35 LE</span></li>
+            <li class="dish"><span class="dish-name">فواكه</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">طبق تسالي</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">فيشار</span><span class="dish-price">50 LE</span></li>
+            <li class="dish"><span class="dish-name">طبق مشكل</span><span class="dish-price">75 LE</span></li>
+            <li class="dish"><span class="dish-name">شوت اسبريسو</span><span class="dish-price">30 LE</span></li>
+          </ul>
+        </div>
+        <div class="page-num">٠٩</div>
+      </div>
+    </article>
+
+    <!-- PAGE 5: BACK COVER -->
+    <article class="page" data-page="5">
+      <div class="face face--front back-cover-face">
+        <div class="cover-texture"></div>
+        <div class="back-cover__inner">
+          <div class="back-rule"></div>
+          <p class="back-tagline">شكراً لزيارتكم</p>
+          <div class="back-name">Twins Arab</div>
+          <div class="back-rule"></div>
+          <address class="back-address">القاهرة، مصر<br>@twinsarab</address>
+          <p class="back-social">☕ Quality You Can Taste</p>
+        </div>
+      </div>
+      <div class="face face--back back-cover-face">
+        <div class="cover-texture"></div>
+        <div class="back-cover__inner">
+          <div class="back-rule"></div>
+          <p class="back-tagline">نراكم قريباً</p>
+          <div class="back-name">Twins Arab</div>
+          <div class="back-rule"></div>
+          <p class="back-social">Premium Café Experience</p>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /book -->
+</div><!-- /scene -->
+
+<!-- Navigation -->
+<nav class="nav-bar" id="navBar" hidden aria-label="Menu navigation">
+  <button class="nav-btn" id="btnPrev" aria-label="Previous page" disabled>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <div class="nav-dots" id="navDots" role="list" aria-label="Pages"></div>
+  <button class="nav-btn" id="btnNext" aria-label="Next page">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+</nav>
+
+
+<script>
+/* ================================================================
+   ██████╗ ███████╗ ██████╗████████╗██╗ ██████╗ ███╗   ██╗
+   ██╔════╝██╔════╝██╔════╝╚══██╔══╝██║██╔═══██╗████╗  ██║
+   ╚█████╗ █████╗  ██║        ██║   ██║██║   ██║██╔██╗ ██║
+    ╚═══██╗██╔══╝  ██║        ██║   ██║██║   ██║██║╚██╗██║
+   ██████╔╝███████╗╚██████╗   ██║   ██║╚██████╔╝██║ ╚████║
+   ╚═════╝ ╚══════╝ ╚═════╝   ╚═╝   ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+
+   SECTION START: LOADER JAVASCRIPT
+   Isolated block — does not touch any flip-book logic.
+   ================================================================ */
+
+(function () {
+  'use strict';
+
+  var loader = document.getElementById('loader');
+
+  /**
+   * hideLoader()
+   * Called by window.onload — fires only after ALL assets are ready.
+   * Uses a minimal delay (200ms) so the entrance animation
+   * finishes before the fade begins, preventing a jarring flash.
+   *
+   * ✏️ FADE SPEED: Change the CSS transition duration in #loader
+   *    (search for "transition: opacity 0.8s")
+   */
+  function hideLoader() {
+    // Small buffer so the loader entrance animation completes gracefully
+    var HIDE_DELAY = 200; // ms — lower = faster hide trigger
+
+    setTimeout(function () {
+      loader.classList.add('loader--hidden');
+
+      // Remove from DOM after fade-out transition finishes
+      // Keeps memory clean — loader is no longer needed
+      loader.addEventListener('transitionend', function onFadeEnd() {
+        loader.removeEventListener('transitionend', onFadeEnd);
+        if (loader.parentNode) {
+          loader.parentNode.removeChild(loader);
+        }
+      });
+    }, HIDE_DELAY);
+  }
+
+  // ✅ window.onload fires after fonts, images, and all sub-resources load
+  window.addEventListener('load', hideLoader);
+
+  // Safety fallback: if load event already fired (cached page),
+  // hide immediately without waiting
+  if (document.readyState === 'complete') {
+    hideLoader();
+  }
+
+}());
+
+/* ================================================================
+   SECTION END: LOADER JAVASCRIPT
+   ================================================================ */
+
+
+/* ================================================================
+   FLIP-BOOK JAVASCRIPT (existing logic — untouched)
+   ================================================================ */
+'use strict';
+
+const CFG = {
+  flipMs: 680,
+  swipePx: 48,
+  swipeAngle: 32,
+};
+
+const PAGE_LABELS = [
+  'الغلاف','مشروبات باردة','عصائر','سموذي',
+  'مشروبات ساخنة','آيس كوفي','ميلك شيك','إضافات','الختام','الختام','الختام',
+];
+
+const S = { cur: 0, total: 0, busy: false, tx: 0, ty: 0, tt: 0 };
+const D = {};
+
+const Book = {
+  next() {
+    if (S.busy || S.cur >= S.total - 1) return;
+    S.busy = true;
+    const pg = D.pages[S.cur];
+    pg.classList.add('flipping');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { pg.style.transform = 'rotateY(-180deg)'; });
+    });
+    pg.addEventListener('transitionend', function h() {
+      pg.removeEventListener('transitionend', h);
+      pg.classList.remove('flipping');
+      pg.classList.add('flipped');
+      pg.style.transform = '';
+      pg.style.willChange = '';
+      S.cur++;
+      S.busy = false;
+      Nav.sync();
+    }, { once: true });
+  },
+  prev() {
+    if (S.busy || S.cur <= 0) return;
+    S.busy = true;
+    const pg = D.pages[S.cur - 1];
+    pg.classList.remove('flipped');
+    pg.style.transform = 'rotateY(-180deg)';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        pg.classList.add('flipping');
+        pg.style.transform = 'rotateY(0deg)';
+      });
+    });
+    pg.addEventListener('transitionend', function h() {
+      pg.removeEventListener('transitionend', h);
+      pg.classList.remove('flipping');
+      pg.style.transform = '';
+      pg.style.willChange = '';
+      S.cur--;
+      S.busy = false;
+      Nav.sync();
+    }, { once: true });
+  },
+  jump(idx) {
+    if (idx === S.cur || S.busy) return;
+    if (idx > S.cur) {
+      for (let i = S.cur; i < idx; i++) { D.pages[i].classList.remove('flipping'); D.pages[i].classList.add('flipped'); D.pages[i].style.transform = ''; }
+    } else {
+      for (let i = idx; i < S.cur; i++) { D.pages[i].classList.remove('flipped','flipping'); D.pages[i].style.transform = ''; }
+    }
+    S.cur = idx;
+    Nav.sync();
+  },
+};
+
+const Nav = {
+  build() {
+    D.dots.innerHTML = '';
+    for (let i = 0; i < S.total; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'nav-dot' + (i === 0 ? ' active' : '');
+      btn.setAttribute('role','listitem');
+      btn.setAttribute('aria-label', PAGE_LABELS[i] || `صفحة ${i+1}`);
+      btn.title = PAGE_LABELS[i] || '';
+      btn.addEventListener('click', () => Book.jump(i));
+      btn.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){e.preventDefault();Book.jump(i);} });
+      D.dots.appendChild(btn);
+    }
+  },
+  sync() {
+    D.btnPrev.disabled = (S.cur <= 0);
+    D.btnNext.disabled = (S.cur >= S.total - 1);
+    D.dots.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === S.cur));
+  },
+  show() { D.nav.removeAttribute('hidden'); },
+};
+
+const Input = {
+  onKeyDown(e) {
+    if (e.key==='ArrowLeft'||e.key==='ArrowDown')  { e.preventDefault(); Book.next(); }
+    if (e.key==='ArrowRight'||e.key==='ArrowUp')   { e.preventDefault(); Book.prev(); }
+  },
+  onTouchStart(e) { S.tx=e.touches[0].clientX; S.ty=e.touches[0].clientY; S.tt=Date.now(); },
+  onTouchEnd(e) {
+    const dx=e.changedTouches[0].clientX-S.tx, dy=e.changedTouches[0].clientY-S.ty;
+    if (Math.abs(dy)>Math.abs(dx)) return;
+    const ang=Math.abs(Math.atan2(dy,dx)*180/Math.PI);
+    const horiz=ang<CFG.swipeAngle||ang>180-CFG.swipeAngle;
+    if (!horiz||Math.abs(dx)<CFG.swipePx) return;
+    if (dx>0) Book.next(); else Book.prev();
+  },
+  bind() {
+    document.addEventListener('keydown', Input.onKeyDown);
+    D.scene.addEventListener('touchstart', Input.onTouchStart, { passive: true });
+    D.scene.addEventListener('touchend',   Input.onTouchEnd,   { passive: true });
+    D.btnNext.addEventListener('click', () => Book.next());
+    D.btnPrev.addEventListener('click', () => Book.prev());
+    D.coverBtn.addEventListener('click', () => { Nav.show(); Book.next(); });
+  },
+};
+
+function init() {
+  D.scene   = document.getElementById('scene');
+  D.book    = document.getElementById('book');
+  D.pages   = document.querySelectorAll('#book .page');
+  D.nav     = document.getElementById('navBar');
+  D.btnPrev = document.getElementById('btnPrev');
+  D.btnNext = document.getElementById('btnNext');
+  D.dots    = document.getElementById('navDots');
+  D.coverBtn= document.getElementById('coverBtn');
+  S.total   = D.pages.length;
+  D.pages.forEach((p,i) => p.style.zIndex = S.total - i);
+  Nav.build();
+  Nav.sync();
+  Input.bind();
+}
+
+document.readyState === 'loading'
+  ? document.addEventListener('DOMContentLoaded', init)
+  : init();
+</script>
+
+</body>
+</html>
